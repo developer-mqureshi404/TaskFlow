@@ -1,0 +1,2 @@
+const base=import.meta.env.VITE_API_URL||'http://localhost:5000/api';
+export async function request(path='',method='GET',body){const res=await fetch(base+'/tasks'+path,{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!res.ok){const data=await res.json().catch(()=>({}));throw new Error(data.message||'Request failed');}return res.status===204?null:res.json();}
